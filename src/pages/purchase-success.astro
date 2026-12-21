@@ -40,7 +40,7 @@ if (sessionId) {
 
 <MainLayout title={pageTitle} description={description}>
   <div class="flex flex-col max-w-3xl m-auto text-center">
-    <h3 class="text-4xl font-bold mb-6 text-primary10 dark:text-primary60">
+    <h3 class="text-4xl font-bold mb-6 text-ink dark:text-paperDim">
       Thank You for Your Purchase!
     </h3>
 
@@ -48,7 +48,7 @@ if (sessionId) {
       <div class="space-y-6">
         {purchasedProduct ? (
           <>
-            <p class="text-lg text-primary20 dark:text-primary50">
+            <p class="text-lg text-ink dark:text-muted">
               Your payment for <strong>{purchasedProduct.name}</strong> was successful. You can now download your purchase.
             </p>
 
@@ -57,25 +57,25 @@ if (sessionId) {
                 href={purchasedProduct.downloadUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-block bg-primary10 dark:bg-primary60 text-primary100 dark:text-primary20 px-8 py-4 rounded-lg font-semibold hover:bg-primary20 dark:hover:bg-primary70 transition-colors duration-200"
+                class="inline-block bg-ink dark:bg-paperDim text-paper dark:text-ink px-8 py-4 rounded-lg font-semibold hover:bg-surfaceDark dark:hover:bg-paperSoft transition-colors duration-200"
               >
                 Download {purchasedProduct.name}
               </a>
             </div>
           </>
         ) : (
-          <p class="text-lg text-primary20 dark:text-primary50">
+          <p class="text-lg text-ink dark:text-muted">
             Your payment was successful. Please check your email for download instructions.
           </p>
         )}
 
-        <p class="text-sm text-primary30 dark:text-primary40 mt-6">
+        <p class="text-sm text-inkSoft dark:text-subtle mt-6">
           A confirmation email has been sent to your email address.
         </p>
       </div>
     ) : (
       <div class="space-y-6">
-        <p class="text-lg text-primary20 dark:text-primary50">
+        <p class="text-lg text-ink dark:text-muted">
           We're processing your payment. Please check your email for confirmation.
         </p>
       </div>
@@ -84,7 +84,7 @@ if (sessionId) {
     <div class="mt-8">
       <a
         href="/shop"
-        class="text-primary10 dark:text-primary60 border-b border-primary10 dark:border-primary60 hover:border-none duration-200"
+        class="text-ink dark:text-paperDim border-b border-ink dark:border-paperDim hover:border-none duration-200"
       >
         Return to Shop
       </a>

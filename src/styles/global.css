@@ -10,23 +10,18 @@
 }
 
 :root {
-  --primary10: #111111;
-  --primary20: #1a1a19;
-  --primary30: #4a4a48;
-  --primary40: #6f6f6c;
-  --primary50: #8a8a86;
-  --primary60: #c7c5c0;
-  --primary70: #dedcd7;
-  --primary80: #f0eeea;
-  --primary90: #faf9f7;
-  --primary100: #faf9f7;
-  --accentDark: #e34a27;
-  --ink: #111111;
-  --paper: #faf9f7;
-  --muted: #8a8a86;
-  --line: #dedcd7;
-  --line-dark: #3a3a38;
-  --accent: #e34a27;
+  --ink: 17 17 17;
+  --ink-soft: 74 74 72;
+  --subtle: 111 111 108;
+  --muted: 138 138 134;
+  --paper: 250 249 247;
+  --paper-dim: 199 197 192;
+  --paper-soft: 222 220 215;
+  --surface: 240 238 234;
+  --surface-dark: 26 26 25;
+  --line: 222 220 215;
+  --line-dark: 58 58 56;
+  --accent: 227 74 39;
 }
 
 html {
@@ -81,16 +76,11 @@ h6 {
 
 /* Page transition styles */
 html {
-  background-color: var(--primary100); /* Light mode background */
+  background-color: rgb(var(--paper)); /* Light mode background */
 }
 
 html.dark {
-  background-color: var(--primary20); /* Dark mode background */
-}
-
-main {
-  opacity: 1;
-  transition: opacity 150ms ease; /* Shorter transition */
+  background-color: rgb(var(--surface-dark)); /* Dark mode background */
 }
 
 /* nav styles */
@@ -103,7 +93,7 @@ main {
 }
 .nav-links a {
   padding: 8px 12px;
-  color: var(--primary40);
+  color: rgb(var(--subtle));
   text-decoration: none;
   font-size: 14px;
   letter-spacing: 0.08em;
@@ -111,17 +101,17 @@ main {
   transition: color 200ms;
 }
 html.dark .nav-links a {
-  color: var(--primary50);
+  color: rgb(var(--muted)));
 }
 .nav-links a:hover,
 .nav-links a:focus {
-  color: var(--accent);
+  color: rgb(var(--accent));
 }
 
 /* Shared focus style */
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid rgb(var(--accent));
   outline-offset: 3px;
 }
 
@@ -138,7 +128,7 @@ button:focus-visible {
   bottom: 0.05em;
   width: 0.85em;
   height: 0.85em;
-  background-color: var(--accent);
+  background-color: rgb(var(--accent));
   transform: rotate(-8deg);
   z-index: -1;
   opacity: 0.9;
@@ -166,7 +156,7 @@ button:focus-visible {
   width: 28px;
   height: 2px;
   margin-bottom: 7px;
-  background-color: var(--primary40);
+  background-color: rgb(var(--subtle));
   transition:
     transform 0.3s ease,
     opacity 0.3s ease;
@@ -199,7 +189,7 @@ button:focus-visible {
 .platforms {
   padding: 0.5rem 1rem;
   background-color: transparent;
-  color: var(--primary50);
+  color: rgb(var(--muted)));
   text-decoration: none;
   border-radius: 6px;
   cursor: pointer;
@@ -207,7 +197,7 @@ button:focus-visible {
 }
 
 .socials a:hover {
-  color: var(--accentDark);
+  color: rgb(var(--accent)));
 }
 
 /* Media Queries for Responsiveness */
