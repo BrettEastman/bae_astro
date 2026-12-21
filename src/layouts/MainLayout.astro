@@ -34,21 +34,23 @@ const ogImageUrl = ogImage
     <ClientRouter />
     <!-- Adding dark mode script at the top to avoid flash -->
     <script is:inline>
-      const apply = () => {
-        document.documentElement.classList.toggle(
-          "dark",
-          window.matchMedia &&
-            window.matchMedia("(prefers-color-scheme: dark)").matches
-        );
-      };
-      apply();
-      if (!window.__baeTheme) {
-        window.__baeTheme = true;
-        document.addEventListener("astro:after-swap", apply);
-        window
-          .matchMedia("(prefers-color-scheme: dark)")
-          .addEventListener("change", apply);
-      }
+      (() => {
+        const apply = () => {
+          document.documentElement.classList.toggle(
+            "dark",
+            window.matchMedia &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches
+          );
+        };
+        apply();
+        if (!window.__baeTheme) {
+          window.__baeTheme = true;
+          document.addEventListener("astro:after-swap", apply);
+          window
+            .matchMedia("(prefers-color-scheme: dark)")
+            .addEventListener("change", apply);
+        }
+      })();
     </script>
     <!-- Facebook Meta Tags -->
     <meta property="og:url" content={currentUrl} />
