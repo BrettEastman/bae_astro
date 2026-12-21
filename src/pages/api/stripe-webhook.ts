@@ -1,11 +1,8 @@
-import Stripe from "stripe";
+import { stripe } from "../../lib/stripe";
+import type Stripe from "stripe";
 import type { APIRoute } from "astro";
 
 export const POST: APIRoute = async ({ request }) => {
-  const stripe = new Stripe(import.meta.env.STRIPE_SECRET_KEY, {
-    apiVersion: "2025-10-29.clover",
-  });
-
   const body = await request.text();
   const signature = request.headers.get("stripe-signature");
 

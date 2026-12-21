@@ -1,4 +1,4 @@
-import Stripe from "stripe";
+import { stripe } from "../../lib/stripe";
 import type { APIRoute } from "astro";
 
 export const POST: APIRoute = async ({ request }) => {
@@ -11,10 +11,6 @@ export const POST: APIRoute = async ({ request }) => {
         headers: { "Content-Type": "application/json" },
       });
     }
-
-    const stripe = new Stripe(import.meta.env.STRIPE_SECRET_KEY, {
-      apiVersion: "2025-10-29.clover",
-    });
 
     const origin = new URL(request.url).origin;
 
