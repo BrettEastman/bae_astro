@@ -1,7 +1,6 @@
 ---
 // Server Side
 import Social from "./Social.astro";
-import { navLinks } from "../lib/navigation";
 
 const socials = [
   { platform: "instagram", username: "brettaustineastman" },
@@ -13,37 +12,10 @@ const year = new Date().getFullYear();
 ---
 
 <div
-  class="bg-paper dark:bg-surfaceDark border-t border-line dark:border-lineDark p-8 text-subtle dark:text-muted"
+  class="bg-paper dark:bg-surfaceDark border-t border-line dark:border-lineDark p-8 text-subtle dark:text-muted flex justify-center"
 >
-  <footer
-    class="max-w-6xl mx-auto flex flex-col items-center gap-6 text-center text-sm md:grid md:grid-cols-3 md:text-left md:items-start"
-  >
-    <div>
-      <p class="font-display uppercase tracking-wider text-ink dark:text-paperSoft">
-        Brett Austin Eastman
-      </p>
-      <p class="mt-1">© {year} Lost Lanes Publishing</p>
-    </div>
-    <nav class="flex flex-col gap-1">
-      {
-        navLinks.map((link) => (
-          <a
-            class="uppercase tracking-wider hover:text-accent duration-200"
-            href={link.href}
-          >
-            {link.label}
-          </a>
-        ))
-      }
-    </nav>
-    <div class="flex flex-col items-center gap-2 md:items-end">
-      <div class="socials">
-        {
-          socials.map((social) => (
-            <Social platform={social.platform} username={social.username} />
-          ))
-        }
-      </div>
+  <footer class="flex flex-col gap-2 text-sm">
+    <div class="flex flex-row gap-6 justify-center">
       <a
         class="uppercase tracking-wider hover:text-accent duration-200"
         rel="noopener noreferrer"
@@ -57,5 +29,13 @@ const year = new Date().getFullYear();
         href="https://www.bretteastman.dev/">Developer portfolio</a
       >
     </div>
+    <div class="socials">
+      {
+        socials.map((social) => (
+          <Social platform={social.platform} username={social.username} />
+        ))
+      }
+    </div>
+    <p class="mt-2 text-center">©{year} Lost Lanes Publishing</p>
   </footer>
 </div>
