@@ -49,7 +49,7 @@ const { imageSrc, imageWidth, imageHeight, alt } = Astro.props;
     <div class="flex gap-4 justify-center md:justify-start mt-2">
       <a
         href="/selected-works"
-        class="px-5 py-3 bg-ink text-paper dark:bg-paperSoft dark:text-surfaceDark text-sm uppercase tracking-wider hover:bg-accent dark:hover:bg-accent dark:hover:text-paper transition-colors duration-200"
+        class="px-5 py-3 bg-ink text-paper dark:bg-paperSoft dark:text-surfaceDark text-sm uppercase tracking-wider hover:bg-accent dark:hover:bg-accent hover:text-onAccent transition-colors duration-200"
         >Selected Works</a
       >
       <a
@@ -115,7 +115,7 @@ const { imageSrc, imageWidth, imageHeight, alt } = Astro.props;
     bottom: 8%;
     width: 2.2rem;
     height: 2.2rem;
-    background-color: var(--accent);
+    background-color: rgb(var(--accent-soft));
     transform: rotate(12deg);
   }
 

@@ -16,6 +16,14 @@ module.exports = {
         line: "rgb(var(--line) / <alpha-value>)",
         lineDark: "rgb(var(--line-dark) / <alpha-value>)",
         accent: "rgb(var(--accent) / <alpha-value>)",
+        accentSoft: "rgb(var(--accent-soft) / <alpha-value>)",
+        onAccent: "rgb(var(--on-accent) / <alpha-value>)",
+        amethyst300: "rgb(var(--amethyst-300) / <alpha-value>)",
+        amethyst400: "rgb(var(--amethyst-400) / <alpha-value>)",
+        amethyst500: "rgb(var(--amethyst-500) / <alpha-value>)",
+        amethyst600: "rgb(var(--amethyst-600) / <alpha-value>)",
+        amethyst700: "rgb(var(--amethyst-700) / <alpha-value>)",
+        amethyst800: "rgb(var(--amethyst-800) / <alpha-value>)",
       },
       fontFamily: {
         sans: [
