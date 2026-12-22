@@ -21,12 +21,12 @@
   --surface-dark: 26 26 25;
   --line: 222 220 215;
   --line-dark: 58 58 56;
-  --amethyst-300: 203 185 234;
+  --amethyst-300: 196 176 232;
   --amethyst-400: 176 150 224;
-  --amethyst-500: 149 120 208;
-  --amethyst-600: 127 98 184;
+  --amethyst-500: 157 124 216;
+  --amethyst-600: 130 98 192;
   --amethyst-700: 106 77 163;
-  --amethyst-800: 85 60 133;
+  --amethyst-800: 84 61 130;
   --accent: var(--amethyst-700);
   --accent-soft: var(--amethyst-300);
   --on-accent: var(--paper);
