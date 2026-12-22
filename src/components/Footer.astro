@@ -8,10 +8,11 @@ const socials = [
   { platform: "github", username: "BrettEastman" },
 ];
 
+const year = new Date().getFullYear();
 ---
 
 <div
-  class="bg-paper dark:bg-surfaceDark border-t border-line dark:border-lineDark p-8 text-primary40 dark:text-primary50 flex justify-center"
+  class="bg-paper dark:bg-surfaceDark border-t border-line dark:border-lineDark p-8 text-subtle dark:text-muted flex justify-center"
 >
   <footer class="flex flex-col gap-2 text-sm">
     <div class="flex flex-row gap-6 justify-center">
@@ -35,14 +36,6 @@ const socials = [
         ))
       }
     </div>
-    <p id="copyright" class="mt-2 text-center"></p>
+    <p class="mt-2 text-center">©{year} Lost Lanes Publishing</p>
   </footer>
 </div>
-
-<script>
-  // Client Side
-  const copyright = document.getElementById("copyright");
-  if (copyright) {
-    copyright.innerHTML = `©${new Date().getFullYear()} Lost Lanes Publishing`;
-  }
-</script>

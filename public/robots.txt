@@ -1,0 +1,13 @@
+# OpenAI training crawler
+User-agent: GPTBot
+Disallow: /
+
+# xAI / Grok (xAI publishes no official crawler name; these are the reported tokens)
+User-agent: GrokBot
+User-agent: xAI-Grok
+User-agent: xAI-SearchBot
+Disallow: /
+
+# Everyone else, including Google, Bing and ClaudeBot
+User-agent: *
+Allow: /

@@ -29,7 +29,7 @@ const sites = [
 ];
 
 const aClass =
-  "border-b border-primary60 dark:border-primary40 hover:text-accent hover:border-accent transition-colors duration-200";
+  "border-b border-paperDim dark:border-subtle hover:text-accent hover:border-accent transition-colors duration-200";
 
 const pageTitle = "Music Education";
 const description =
@@ -53,7 +53,7 @@ const description =
           <li class="py-6">
             <div class="flex items-baseline justify-between gap-4">
               <a
-                class="text-lg md:text-xl font-medium italic text-ink dark:text-primary60 hover:text-accent transition-colors duration-200"
+                class="text-lg md:text-xl font-normal italic text-ink dark:text-paperDim hover:text-accent transition-colors duration-200"
                 href={site.url}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -61,7 +61,7 @@ const description =
                 {site.title}
               </a>
               <a
-                class="shrink-0 text-primary40 dark:text-primary50 hover:text-accent transition-colors duration-200"
+                class="shrink-0 text-subtle dark:text-muted hover:text-accent transition-colors duration-200"
                 href={site.repo}
                 aria-label={`${site.title} source code on GitHub`}
                 target="_blank"
@@ -70,7 +70,7 @@ const description =
                 <Icon name="mdi:github" size={22} />
               </a>
             </div>
-            <p class="mt-2 text-primary30 dark:text-primary50 leading-relaxed">
+            <p class="mt-2 text-inkSoft dark:text-muted leading-relaxed">
               {site.description}
             </p>
           </li>

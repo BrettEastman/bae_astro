@@ -1,11 +1,24 @@
 ---
 // Server Side
 import "../styles/global.css";
+import { ClientRouter } from "astro:transitions";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
+
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+  ogUrl?: string;
+}
+
 const { title, description, ogImage, ogUrl } = Astro.props;
 const siteUrl = "https://www.brettaustineastman.com";
-const currentUrl = ogUrl || Astro.url.href;
+const defaultDescription =
+  "Brett Austin Eastman is a composer, musician, audio engineer, and software developer";
+const metaDescription = description ?? defaultDescription;
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
+const currentUrl = ogUrl ?? canonicalUrl;
 const ogImageUrl = ogImage
   ? ogImage.startsWith("http")
     ? ogImage
@@ -16,30 +29,34 @@ const ogImageUrl = ogImage
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta
-      name="description"
-      content="Brett Austin Eastman is a software engineer, musician, audio engineer, and composer"
-    />
+    <meta name="description" content={metaDescription} />
+    <link rel="canonical" href={canonicalUrl} />
+    <ClientRouter />
     <!-- Adding dark mode script at the top to avoid flash -->
     <script is:inline>
-      // Check for dark mode preference
-      const isDarkMode =
-        window.matchMedia &&
-        window.matchMedia("(prefers-color-scheme: dark)").matches;
-      // Apply dark mode class immediately to prevent flash
-      if (isDarkMode) {
-        document.documentElement.classList.add("dark");
-      }
+      (() => {
+        const apply = () => {
+          document.documentElement.classList.toggle(
+            "dark",
+            window.matchMedia &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches
+          );
+        };
+        apply();
+        if (!window.__baeTheme) {
+          window.__baeTheme = true;
+          document.addEventListener("astro:after-swap", apply);
+          window
+            .matchMedia("(prefers-color-scheme: dark)")
+            .addEventListener("change", apply);
+        }
+      })();
     </script>
     <!-- Facebook Meta Tags -->
     <meta property="og:url" content={currentUrl} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
-    <meta
-      property="og:description"
-      content={description ||
-        "Brett Austin Eastman is a software engineer, musician, audio engineer, and composer"}
-    />
+    <meta property="og:description" content={metaDescription} />
     <meta property="og:image" content={ogImageUrl} />
 
     <!-- Twitter Meta Tags -->
@@ -47,19 +64,15 @@ const ogImageUrl = ogImage
     <meta property="twitter:domain" content="brettaustineastman.com" />
     <meta property="twitter:url" content={currentUrl} />
     <meta name="twitter:title" content={title} />
-    <meta
-      name="twitter:description"
-      content={description ||
-        "Brett Austin Eastman is a software engineer, musician, audio engineer, and composer"}
-    />
+    <meta name="twitter:description" content={metaDescription} />
     <meta name="twitter:image" content={ogImageUrl} />
-    <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/svg+xml" href="/BAEicon2.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/png" href="/BAEicon2.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&family=Syne:wght@400..800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=B612+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap"
     />
     <meta name="generator" content={Astro.generator} />
     <title>{title} - Brett Austin Eastman</title>
@@ -67,12 +80,13 @@ const ogImageUrl = ogImage
   <body>
     <div class="min-h-screen flex flex-col">
       <div
-        class="sticky top-0 bg-paper dark:bg-surfaceDark border-b border-line dark:border-lineDark z-50"
+        class="sticky top-0 bg-paper/85 dark:bg-surfaceDark/85 backdrop-blur border-b border-line dark:border-lineDark z-50"
       >
         <Header />
       </div>
       <main
-        class="grow pt-12 px-4 pb-4 bg-paper text-ink dark:bg-surfaceDark dark:text-primary60 transition-fade"
+        class="grow pt-12 px-4 pb-4 bg-paper text-ink dark:bg-surfaceDark dark:text-paperDim"
+        transition:animate="fade"
       >
         <slot />
       </main>
@@ -81,55 +95,5 @@ const ogImageUrl = ogImage
         import "../scripts/menu.js";
       </script>
     </div>
-    <script is:inline>
-      // Use client-side JavaScript for page transitions
-      document.addEventListener("DOMContentLoaded", () => {
-        const initPageTransitions = () => {
-          document.querySelectorAll("a[href]").forEach((link) => {
-            // Only handle internal links
-            if (
-              link.hostname === window.location.hostname &&
-              !link.hasAttribute("target") &&
-              !link.href.startsWith("mailto:") &&
-              !link.href.startsWith("tel:") &&
-              !link.hasAttribute("data-no-transition")
-            ) {
-              link.addEventListener("click", (e) => {
-                e.preventDefault();
-                const currentPage = document.querySelector("main");
-                const href = link.getAttribute("href");
-
-                // Start fade out
-                currentPage.style.opacity = "0";
-
-                // Navigate after transition completes
-                setTimeout(() => {
-                  window.location.href = href;
-                }, 150); // Reduced from 300ms to 150ms for faster transitions
-              });
-            }
-          });
-        };
-
-        // Initialize on page load
-        initPageTransitions();
-
-        // Make sure the page is visible when loaded
-        document.querySelector("main").style.opacity = "1";
-      });
-    </script>
-
-    <!-- Ensure dark mode is maintained across page loads -->
-    <script is:inline>
-      // Check for stored dark mode preference on each page load
-      document.addEventListener("DOMContentLoaded", () => {
-        const prefersDark =
-          window.matchMedia &&
-          window.matchMedia("(prefers-color-scheme: dark)").matches;
-        if (prefersDark) {
-          document.documentElement.classList.add("dark");
-        }
-      });
-    </script>
   </body>
 </html>

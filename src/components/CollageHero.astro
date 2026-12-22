@@ -37,24 +37,24 @@ const { imageSrc, imageWidth, imageHeight, alt } = Astro.props;
   <!-- Type side -->
   <div class="hero-copy flex flex-col gap-5 md:pl-6 text-center md:text-left">
     <h2
-      class="font-display text-5xl md:text-6xl lg:text-7xl font-semibold tracking-tight leading-none text-ink dark:text-primary70"
+      class="font-display text-4xl md:text-5xl lg:text-6xl font-bold leading-none text-balance text-ink dark:text-paperSoft"
     >
       Brett Austin<br />Eastman
     </h2>
     <p
-      class="uppercase tracking-[0.25em] text-sm md:text-base text-primary40 dark:text-primary50"
+      class="uppercase tracking-[0.25em] text-sm md:text-base text-subtle dark:text-muted"
     >
       Composer &mdash; Musician &mdash; Developer
     </p>
     <div class="flex gap-4 justify-center md:justify-start mt-2">
       <a
         href="/selected-works"
-        class="px-5 py-3 bg-ink text-paper dark:bg-primary70 dark:text-surfaceDark text-sm uppercase tracking-wider hover:bg-accent dark:hover:bg-accent dark:hover:text-paper transition-colors duration-200"
+        class="px-5 py-3 bg-ink text-paper dark:bg-paperSoft dark:text-surfaceDark text-sm uppercase tracking-wider hover:bg-accent dark:hover:bg-accent hover:text-onAccent transition-colors duration-200"
         >Selected Works</a
       >
       <a
         href="/about"
-        class="px-5 py-3 border border-ink dark:border-primary70 text-sm uppercase tracking-wider text-ink dark:text-primary70 hover:border-accent hover:text-accent dark:hover:text-accent transition-colors duration-200"
+        class="px-5 py-3 border border-ink dark:border-line text-sm uppercase tracking-wider text-ink dark:text-paperSoft hover:border-accent hover:text-accent dark:hover:text-accent transition-colors duration-200"
         >About</a
       >
     </div>
@@ -115,7 +115,7 @@ const { imageSrc, imageWidth, imageHeight, alt } = Astro.props;
     bottom: 8%;
     width: 2.2rem;
     height: 2.2rem;
-    background-color: var(--accent);
+    background-color: rgb(var(--accent-soft));
     transform: rotate(12deg);
   }
 
@@ -135,6 +135,13 @@ const { imageSrc, imageWidth, imageHeight, alt } = Astro.props;
     to {
       opacity: 1;
       transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .collage-hero .collage,
+    .collage-hero .hero-copy {
+      animation: none;
     }
   }
 

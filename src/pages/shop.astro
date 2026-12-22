@@ -2,6 +2,7 @@
 import MainLayout from "../layouts/MainLayout.astro";
 import PageTitle from "../components/PageTitle.astro";
 import { products } from "../data/products.js";
+import { formatPrice } from "../lib/format";
 
 const pageTitle = "Shop";
 const description =
@@ -22,7 +23,9 @@ const structuredData = {
       "@type": "Product",
       name: product.name,
       description: product.description,
-      image: product.image ? `${siteUrl}${product.image}` : `${siteUrl}/BrettHeadshot2.jpg`,
+      image: product.image
+        ? `${siteUrl}${product.image}`
+        : `${siteUrl}/BrettHeadshot2.jpg`,
       url: `${siteUrl}/shop/${product.id}`,
       offers: {
         "@type": "Offer",
@@ -44,40 +47,40 @@ const structuredData = {
         products.map((product) => (
           <a
             href={`/shop/${product.id}`}
-            class="group flex flex-col border border-line dark:border-lineDark bg-paper dark:bg-primary20 hover:border-accent dark:hover:border-accent transition-colors duration-200 overflow-hidden"
+            class="group flex flex-col border border-line dark:border-lineDark bg-paper dark:bg-surfaceDark hover:border-accent dark:hover:border-accent transition hover:-translate-y-1 hover:shadow-lg duration-200 overflow-hidden"
           >
             <!-- Product Image -->
-            <div class="w-full h-[480px] bg-primary80 dark:bg-primary30 overflow-hidden">
+            <div class="w-full aspect-[3/4] bg-surface dark:bg-lineDark overflow-hidden">
               {product.image ? (
-              <img
-                src={product.image}
-                alt={product.name}
-                loading="lazy"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
-                onerror="this.style.display='none'; this.parentElement.classList.add('flex', 'items-center', 'justify-center');"
-              />
-            ) : (
-              <div class="w-full h-full flex items-center justify-center text-primary30 dark:text-primary50">
-                <span>No Image</span>
-              </div>
-            )}
+                <img
+                  src={product.image}
+                  alt={product.name}
+                  loading="lazy"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
+                  onerror="this.style.display='none'; this.parentElement.classList.add('flex', 'items-center', 'justify-center');"
+                />
+              ) : (
+                <div class="w-full h-full flex items-center justify-center text-inkSoft dark:text-muted">
+                  <span>No Image</span>
+                </div>
+              )}
             </div>
 
             <!-- Product Info -->
             <div class="flex flex-col justify-between p-6 flex-grow">
               <div>
-                <h4 class="text-xl font-semibold mb-2 text-ink dark:text-primary60 group-hover:text-accent transition-colors">
+                <h4 class="font-display text-xl font-bold mb-2 text-ink dark:text-paperDim group-hover:text-accent transition-colors">
                   {product.name}
                 </h4>
-                <p class="text-primary20 dark:text-primary50 mb-4 line-clamp-3 text-sm">
+                <p class="text-ink dark:text-muted mb-4 line-clamp-3 text-sm">
                   {product.description}
                 </p>
               </div>
               <div class="flex items-center justify-between pt-4 border-t border-line dark:border-lineDark">
-                <span class="text-2xl font-semibold text-ink dark:text-primary60">
-                  ${product.price.toFixed(2)}
+                <span class="text-2xl font-bold text-ink dark:text-paperDim">
+                  {formatPrice(product.price)}
                 </span>
-                <span class="text-sm uppercase tracking-wider text-primary40 dark:text-primary50 group-hover:text-accent transition-colors">
+                <span class="text-sm uppercase tracking-wider text-subtle dark:text-muted group-hover:text-accent transition-colors">
                   View Details →
                 </span>
               </div>
