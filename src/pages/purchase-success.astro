@@ -1,6 +1,6 @@
 ---
 import MainLayout from "../layouts/MainLayout.astro";
-import Stripe from "stripe";
+import { stripe } from "../lib/stripe";
 import { products } from "../data/products.js";
 
 const pageTitle = "Purchase Successful";
@@ -14,10 +14,6 @@ let purchasedProduct = null;
 
 if (sessionId) {
   try {
-    const stripe = new Stripe(import.meta.env.STRIPE_SECRET_KEY, {
-      apiVersion: "2025-10-29.clover",
-    });
-
     session = await stripe.checkout.sessions.retrieve(sessionId);
 
     if (session.payment_status === "paid") {
