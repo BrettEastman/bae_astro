@@ -15,7 +15,7 @@ interface Props {
 const { title, description, ogImage, ogUrl } = Astro.props;
 const siteUrl = "https://www.brettaustineastman.com";
 const defaultDescription =
-  "Brett Austin Eastman is a software engineer, musician, audio engineer, and composer";
+  "Brett Austin Eastman is a composer, musician, audio engineer, and software developer";
 const metaDescription = description ?? defaultDescription;
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
 const currentUrl = ogUrl ?? canonicalUrl;
