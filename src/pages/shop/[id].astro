@@ -7,7 +7,7 @@ const { id } = Astro.params;
 const product = products.find((p) => p.id === id);
 
 if (!product) {
-  return Astro.redirect("/shop", 404);
+  return Astro.redirect("/shop", 302);
 }
 
 const pageTitle = product.name;
