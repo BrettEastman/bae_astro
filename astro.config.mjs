@@ -8,7 +8,6 @@ export default defineConfig({
   integrations: [tailwind(), icon()],
   output: "server",
   adapter: vercel({
-    mode: "serverless",
     webAnalytics: { enabled: true },
   }),
 });
