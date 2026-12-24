@@ -1,3 +1,4 @@
+import { STRIPE_WEBHOOK_SECRET } from "astro:env/server";
 import { stripe } from "../../lib/stripe";
 import type Stripe from "stripe";
 import type { APIRoute } from "astro";
@@ -16,7 +17,7 @@ export const POST: APIRoute = async ({ request }) => {
   let event: Stripe.Event;
 
   try {
-    const webhookSecret = import.meta.env.STRIPE_WEBHOOK_SECRET;
+    const webhookSecret = STRIPE_WEBHOOK_SECRET;
 
     if (!webhookSecret) {
       console.error("STRIPE_WEBHOOK_SECRET is not set");
