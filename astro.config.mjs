@@ -20,4 +20,11 @@ export default defineConfig({
       }),
     },
   },
+  security: {
+    allowedDomains: [
+      { protocol: "https", hostname: "www.brettaustineastman.com" },
+      { protocol: "https", hostname: "brettaustineastman.com" },
+      { protocol: "https", hostname: "*.vercel.app" },
+    ],
+  },
 });
