@@ -1,20 +1,24 @@
 ---
-import { YouTube } from "astro-lazy-youtube-embed";
-
-type ThumbnailRes = 120 | '120' | 'default' | 320 | '320' | 'medium' | 'mq' | 480 | '480' | 'high' | 'hq' | 640 | '640' | 'standard' | 'sd' | 1280 | '1280' | 'maxres'
-
 interface Props {
   videoId: string;
   title: string;
-  composer?: string;
-  thumbnailRes?: ThumbnailRes;
 }
 
-const { videoId, title, thumbnailRes = 'sd' } = Astro.props;
+const { videoId, title } = Astro.props;
 ---
 
 <div class="stack">
-  <YouTube title={title} videoId={videoId} thumbnailRes={thumbnailRes ? thumbnailRes : undefined} />
+  <div class="aspect-video w-full">
+    <iframe
+      class="w-full h-full"
+      src={`https://www.youtube-nocookie.com/embed/${videoId}`}
+      title={title}
+      loading="lazy"
+      allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen
+      referrerpolicy="strict-origin-when-cross-origin"
+      style="border:0"></iframe>
+  </div>
 </div>
 
 <style>

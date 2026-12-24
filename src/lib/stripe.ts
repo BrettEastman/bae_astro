@@ -1,6 +1,7 @@
+import { STRIPE_SECRET_KEY } from "astro:env/server";
 import Stripe from "stripe";
 
-const secretKey: string = import.meta.env.STRIPE_SECRET_KEY ?? "";
+const secretKey: string = STRIPE_SECRET_KEY;
 
 export const isLiveMode: boolean = /^(sk|rk)_live_/.test(secretKey);
 
